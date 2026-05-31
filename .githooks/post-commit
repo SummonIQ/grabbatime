@@ -1,0 +1,3 @@
+#!/bin/sh
+# Auto-generate changelog entries after each commit
+node "$(git rev-parse --show-toplevel)/scripts/generate-changelog.mjs" &

@@ -1,0 +1,289 @@
+[
+  {
+    "date": "2026-04-19",
+    "entries": [
+      {
+        "title": "Booking funnel metrics and insights",
+        "description": "Analytics now shows booking funnel metrics and actionable insights.",
+        "size": "major"
+      },
+      {
+        "title": "API key management in Developer tools",
+        "description": "Developer tools now include API key management in the dashboard.",
+        "size": "major"
+      },
+      {
+        "title": "Workflow conditions for meeting type and lead time",
+        "description": "Workflow automations now support meeting-type and lead-time conditions.",
+        "size": "major"
+      },
+      {
+        "title": "Clearer domain setup guidance",
+        "description": "Custom domains now show clearer DNS setup guidance and verification feedback.",
+        "size": "minor"
+      }
+    ]
+  },
+  {
+    "date": "2026-04-10",
+    "entries": [
+      {
+        "title": "Workflow email editor with preview",
+        "description": "Workflow email actions now have a preview mode and clickable variable chips (guest name, meeting type, start time, etc) that insert at the cursor so you can see exactly what the email will look like before saving.",
+        "size": "major"
+      },
+      {
+        "title": "Tighter dashboard padding on phones",
+        "description": "Dashboard pages now give content more horizontal room on narrow screens so booking cards and analytics charts stop getting cramped.",
+        "size": "minor"
+      },
+      {
+        "title": "Access admin panel features",
+        "description": "Users can now access an admin panel with a new /admin route for managing workflows and tasks.",
+        "size": "major"
+      },
+      {
+        "title": "Disable SMS action when not configured",
+        "description": "The SMS workflow action will now be disabled in the UI if Sinch is not configured, preventing confusion.",
+        "size": "minor"
+      },
+      {
+        "title": "Log warnings for missing SMS config",
+        "description": "Users will receive a warning log when SMS reminders are cancelled due to missing configuration, improving clarity.",
+        "size": "minor"
+      }
+    ]
+  },
+  {
+    "date": "2026-04-09",
+    "entries": [
+      {
+        "title": "Redesigned analytics dashboard",
+        "description": "New peak-times heatmap, prior-period comparisons, status breakdown, lead time distribution, revenue card, and per-meeting-type drilldown.",
+        "size": "major"
+      },
+      {
+        "title": "Upload your own booking page logo",
+        "description": "Replace the URL field with a real upload and see your logo live on your public booking page.",
+        "size": "major"
+      },
+      {
+        "title": "Search, filter, and paginate bookings",
+        "description": "Find any booking by guest name or email, filter by status, date range, or meeting type, and page through large lists.",
+        "size": "major"
+      },
+      {
+        "title": "Bulk cancel and no-show",
+        "description": "Apply cancel or mark-no-show to every booking matching your current filters in one click.",
+        "size": "major"
+      },
+      {
+        "title": "Export bookings and analytics to CSV",
+        "description": "Download the filtered bookings list or the last 30 days of analytics with one button.",
+        "size": "major"
+      },
+      {
+        "title": "No-show booking status",
+        "description": "Mark guests as no-show from the booking actions menu and filter or analyze them separately.",
+        "size": "major"
+      },
+      {
+        "title": "Archive meeting types safely",
+        "description": "Archive a meeting type instead of deleting — bookings and analytics stay intact, and you can restore it anytime.",
+        "size": "major"
+      },
+      {
+        "title": "Slack and Discord notifications",
+        "description": "Post booking events to any Slack or Discord channel by pasting an incoming webhook URL. Pro.",
+        "size": "major"
+      },
+      {
+        "title": "Webhook delivery retry",
+        "description": "Re-send any failed webhook delivery straight from the developer page.",
+        "size": "major"
+      },
+      {
+        "title": "Fix duplicate Stripe subscriptions",
+        "description": "Checkout now blocks creating a second active subscription and routes plan changes through the Stripe portal.",
+        "size": "minor"
+      },
+      {
+        "title": "Analytics respects your timezone",
+        "description": "Hour-of-day, day-of-week, and the peak heatmap now bucket against your availability timezone instead of UTC.",
+        "size": "minor"
+      },
+      {
+        "title": "Manage link survives host reschedules",
+        "description": "When you reschedule a booking from the dashboard, the guest still gets a working cancel/reschedule link in the follow-up email.",
+        "size": "minor"
+      },
+      {
+        "title": "Fix nested button hydration error on calendar",
+        "description": "Event chips inside the month grid no longer throw a React hydration warning.",
+        "size": "minor"
+      },
+      {
+        "title": "Fix Stripe Connect onboarding return URL",
+        "description": "Onboarding now lands back on the billing page instead of a broken settings tab, with a toast confirming status.",
+        "size": "minor"
+      },
+      {
+        "title": "Live booking toasts on the dashboard",
+        "description": "The dashboard now shows instant toast notifications when a booking is created, cancelled, or rescheduled — no refresh required.",
+        "size": "major"
+      },
+      {
+        "title": "Send test events to webhook endpoints",
+        "description": "Each webhook, Slack, and Discord endpoint has a Test button that sends a synthetic booking event so you can verify your setup before going live.",
+        "size": "major"
+      }
+    ]
+  },
+  {
+    "date": "2026-04-05",
+    "entries": [
+      {
+        "title": "Paid Booking Links with Stripe",
+        "description": "Meeting types can now require payment before confirming a booking, with Stripe Checkout for guests and Stripe Connect onboarding for hosts."
+      },
+      {
+        "title": "Google Meet Links for Bookings",
+        "description": "Meeting types can now generate Google Meet links automatically, and guests will see the join link in confirmations, calendar invites, and the booking confirmation page."
+      }
+    ]
+  },
+  {
+    "date": "2026-04-04",
+    "entries": [
+      {
+        "title": "AI Scheduling Preferences for Hosts",
+        "description": "Pro hosts can now guide booking suggestions with built-in preferences or write their own scheduling instructions in plain language."
+      },
+      {
+        "title": "Dashboard Setup Checklist",
+        "description": "The dashboard now shows which core setup steps are actually missing, so you can get your booking page live without hunting through settings."
+      }
+    ]
+  },
+  {
+    "date": "2026-04-01",
+    "entries": [
+      {
+        "title": "Improved Google Calendar Integration",
+        "description": "The app now proactively refreshes Google tokens on every request, ensuring uninterrupted access to your calendar events."
+      },
+      {
+        "title": "Outlook Integration Enabled",
+        "description": "You can now connect your Outlook account if your Microsoft credentials are configured, making it easier to manage your schedules."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-30",
+    "entries": [
+      {
+        "title": "Updated Brand Logos",
+        "description": "We've replaced the integration icons with official logos for Google Calendar, Teams, Zapier, and Outlook, providing a more polished and recognizable look."
+      },
+      {
+        "title": "Primary Color Change",
+        "description": "The app's primary color has been updated to a new violet shade, improving the overall visual appeal."
+      },
+      {
+        "title": "Host Profile on Booking Page",
+        "description": "Booking pages now feel more personal with the host's name and profile photo shown up front."
+      },
+      {
+        "title": "Timezone Selector Added",
+        "description": "Guests can override the automatically detected timezone using a dropdown, ensuring accurate scheduling regardless of their location."
+      },
+      {
+        "title": "Calendar Links in Confirmation Emails",
+        "description": "Confirmation emails now include one-click calendar links so guests can save the meeting without extra steps."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-29",
+    "entries": [
+      {
+        "title": "Username Required for Booking",
+        "description": "You now need to reserve a username before booking pages go live, so your links are ready before you share them."
+      },
+      {
+        "title": "Smoother Account Connections",
+        "description": "Connecting Google or Outlook now closes cleanly, updates Integrations right away, and surfaces clearer errors if something goes wrong."
+      },
+      {
+        "title": "Google Calendar Integration",
+        "description": "You can now view your Google Calendar events directly in GrabbaTime, making it easier to manage your schedule in one place."
+      },
+      {
+        "title": "Connected Email Display",
+        "description": "Users can now see their connected email addresses for Google, Outlook, and Apple integrations, providing better account visibility."
+      },
+      {
+        "title": "Redesigned Integrations Page",
+        "description": "The integrations page now separates connected and available tools more clearly, surfaces account details, and makes active integrations easier to scan."
+      },
+      {
+        "title": "New Request Integration Modal",
+        "description": "You can now request new integrations directly from the app."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-28",
+    "entries": [
+      {
+        "title": "Dashboard Redesign",
+        "description": "The dashboard has been completely redesigned for a more modern look with gradient borders and refined card styles."
+      },
+      {
+        "title": "Two-Factor Authentication",
+        "description": "You can now enable two-factor authentication for added security, with easy setup using QR codes and backup codes."
+      },
+      {
+        "title": "SMS Workflow Action",
+        "description": "A new SMS workflow action has been added, along with a phone field in the booking form for easier communication."
+      },
+      {
+        "title": "Username-Based Booking URLs",
+        "description": "You can now create booking URLs based on your username, making it easier to share your meeting links."
+      },
+      {
+        "title": "Settings Page Overhaul",
+        "description": "The settings page has been revamped with a new tab layout for easier navigation and management."
+      },
+      {
+        "title": "New Contact Page",
+        "description": "A new contact page with a working form has been added, making it easier to get in touch with support."
+      },
+      {
+        "title": "Updated Calendar View",
+        "description": "The calendar view now includes time tick marks and improved day navigation for better scheduling."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-26",
+    "entries": [
+      {
+        "title": "SMS reminders for guests",
+        "description": "Guests can now receive text message reminders before their meetings when you enable SMS on a meeting type."
+      },
+      {
+        "title": "SMS workflow actions",
+        "description": "Workflows now support sending text messages as an action, alongside email and webhooks."
+      },
+      {
+        "title": "Improved calendar view",
+        "description": "The calendar now has a cleaner hourly schedule with time tick marks, day navigation arrows, and better dark mode support."
+      },
+      {
+        "title": "Public API documentation",
+        "description": "The OpenAPI spec now covers all v1 endpoints including bookings, availability, and meeting types with full schema definitions."
+      }
+    ]
+  }
+]

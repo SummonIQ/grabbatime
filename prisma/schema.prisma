@@ -1,0 +1,525 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// User & Authentication Models
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  username      String?  @unique
+  bookingPrefix String   @default("book") @map("booking_prefix")
+  emailVerified Boolean  @default(false)
+  image         String?
+  password      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Notification preferences
+  notifyBookings          Boolean @default(true)
+  notifyReminders         Boolean @default(true)
+  notifyCancellations     Boolean @default(true)
+  notifyIntegrationErrors Boolean @default(true)
+  aiSuggestionPreferences Json?   @map("ai_suggestion_preferences")
+
+  twoFactorEnabled Boolean @default(false)
+  stripeConnectAccountId String?
+
+  twoFactor              TwoFactor?
+  accounts               Account[]
+  sessions               Session[]
+  meetingTypes           MeetingType[]
+  bookings               Booking[]
+  availability           Availability[]
+  calendars              CalendarConnection[]
+  teamMembers            TeamMember[]
+  availabilityExceptions AvailabilityException[]
+  apiKeys                ApiKey[]
+  webhookEndpoints       WebhookEndpoint[]
+  notifications          Notification[]
+  workflows              Workflow[]
+  subscription           Subscription?
+  pageCustomization      PageCustomization?
+  crmIntegrations        CrmIntegration[]
+  customDomains          CustomDomain[]
+
+  @@map("users")
+}
+
+model Notification {
+  id          String    @id @default(cuid())
+  userId      String
+  type        String
+  severity    String    @default("info") // info, warning, error
+  title       String
+  message     String    @db.Text
+  actionUrl   String?
+  fingerprint String?   @db.Text
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@index([userId, createdAt])
+  @@map("notifications")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  userId                String
+  accountId             String
+  providerId            String
+  accessToken           String?
+  accessTokenExpiresAt  DateTime?
+  refreshToken          String?
+  refreshTokenExpiresAt DateTime?
+  idToken               String?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("account")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
+}
+
+model TwoFactor {
+  id          String @id @default(cuid())
+  secret      String
+  backupCodes String
+  userId      String @unique
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("two_factor")
+}
+
+model Verification {
+  id         String    @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime?
+  updatedAt  DateTime?
+
+  @@map("verification")
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  userId     String
+  name       String
+  keyHash    String    @unique
+  scopes     String[]
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("api_keys")
+}
+
+// kind: 'json' = standard signed JSON webhook (developer),
+//       'slack' / 'discord' = incoming webhooks that receive a formatted message.
+model WebhookEndpoint {
+  id              String            @id @default(cuid())
+  userId          String
+  url             String
+  description     String?
+  events          String[]
+  signingSecret   String            @db.Text
+  isActive        Boolean           @default(true)
+  kind            String            @default("json") // 'json' | 'slack' | 'discord'
+  lastDeliveredAt DateTime?
+  lastErrorAt     DateTime?
+  lastError       String?           @db.Text
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deliveries WebhookDelivery[]
+
+  @@index([userId, isActive])
+  @@map("webhook_endpoints")
+}
+
+model WebhookDelivery {
+  id             String          @id @default(cuid())
+  endpointId     String
+  eventType      String
+  deliveryId     String          @unique
+  status         String
+  responseStatus Int?
+  durationMs     Int?
+  error          String?         @db.Text
+  payload        Json?           // Stored payload to enable manual retry
+  createdAt      DateTime        @default(now())
+
+  endpoint WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId, createdAt])
+  @@index([eventType, createdAt])
+  @@map("webhook_deliveries")
+}
+
+// Tracks Stripe webhook events we've already processed so replays are a no-op.
+model StripeWebhookEvent {
+  id         String   @id @default(cuid())
+  eventId    String   @unique
+  type       String
+  receivedAt DateTime @default(now())
+
+  @@index([type, receivedAt])
+  @@map("stripe_webhook_events")
+}
+
+// Calendar & Availability Models
+model CalendarConnection {
+  id                String    @id @default(cuid())
+  userId            String
+  provider          String // google, microsoft, apple
+  providerAccountId String
+  accessToken       String    @db.Text
+  refreshToken      String?   @db.Text
+  expiresAt         DateTime?
+  calendarId        String
+  calendarName      String
+  isPrimary         Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider, calendarId])
+  @@map("calendar_connections")
+}
+
+model Availability {
+  id        String   @id @default(cuid())
+  userId    String
+  timezone  String   @default("UTC")
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rules AvailabilityRule[]
+
+  @@map("availabilities")
+}
+
+model AvailabilityRule {
+  id             String   @id @default(cuid())
+  availabilityId String
+  dayOfWeek      Int // 0-6 (Sunday-Saturday)
+  title          String?
+  color          String?
+  startTime      String // HH:mm format
+  endTime        String // HH:mm format
+  createdAt      DateTime @default(now())
+
+  availability Availability @relation(fields: [availabilityId], references: [id], onDelete: Cascade)
+
+  @@map("availability_rules")
+}
+
+model AvailabilityException {
+  id        String   @id @default(cuid())
+  userId    String
+  startTime DateTime
+  endTime   DateTime
+  reason    String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("availability_exceptions")
+}
+
+// Meeting & Booking Models
+model MeetingType {
+  id                   String   @id @default(cuid())
+  userId               String
+  name                 String
+  description          String?  @db.Text
+  duration             Int // in minutes
+  slug                 String   @unique
+  color                String?
+  isActive             Boolean  @default(true)
+  archivedAt           DateTime? // set when the meeting type is archived; bookings kept, public page hides it
+  bufferBefore         Int      @default(0) // in minutes
+  bufferAfter          Int      @default(0) // in minutes
+  minNoticeMinutes     Int      @default(0) // minimum notice required before start time
+  maxBookingWindowDays Int? // max days into the future a booking can be created
+  maxBookingsPerDay    Int? // max confirmed bookings per day (per meeting type)
+  maxBookingsPerWeek   Int? // max confirmed bookings per week (per meeting type)
+  smsRemindersEnabled  Boolean  @default(false)
+  conferenceProvider   String   @default("none")
+  requirePayment       Boolean  @default(false)
+  paymentAmount        Int? // amount in cents
+  paymentCurrency      String   @default("usd")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+
+  @@unique([userId, slug])
+  @@map("meeting_types")
+}
+
+model Booking {
+  id            String   @id @default(cuid())
+  meetingTypeId String
+  userId        String
+  startTime     DateTime
+  endTime       DateTime
+  guestName     String
+  guestEmail    String
+  guestPhone    String?
+  guestNotes    String?  @db.Text
+  status        String   @default("confirmed") // confirmed, cancelled, rescheduled
+  timezone      String
+  conferenceProvider    String?
+  conferenceJoinUrl     String?
+  conferenceLocation    String?
+  conferenceEventId     String?
+  stripePaymentIntentId String?
+  paymentStatus         String? // pending, paid, refunded, failed
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  meetingType      MeetingType          @relation(fields: [meetingTypeId], references: [id], onDelete: Cascade)
+  user             User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  actionTokens     BookingActionToken[]
+  bookingReminders BookingReminder[]
+
+  @@index([userId])
+  @@index([startTime])
+  @@map("bookings")
+}
+
+enum BookingActionTokenType {
+  manage
+  cancel
+  reschedule
+}
+
+model BookingActionToken {
+  id        String                 @id @default(cuid())
+  bookingId String
+  type      BookingActionTokenType
+  tokenHash String                 @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime               @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@map("booking_action_tokens")
+}
+
+enum BookingReminderType {
+  h24
+  h1
+}
+
+model BookingReminder {
+  id           String              @id @default(cuid())
+  bookingId    String
+  type         BookingReminderType
+  channel      String              @default("email") // "email" or "sms"
+  scheduledFor DateTime
+  claimedAt    DateTime?
+  sentAt       DateTime?
+  cancelledAt  DateTime?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@unique([bookingId, type, channel])
+  @@index([scheduledFor])
+  @@index([claimedAt])
+  @@index([sentAt])
+  @@map("booking_reminders")
+}
+
+model BookingFunnelEvent {
+  id            String   @id @default(cuid())
+  userId        String
+  meetingTypeId String
+  bookingId     String?
+  eventType     String
+  metadata      Json?
+  createdAt     DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([meetingTypeId, createdAt])
+  @@index([eventType, createdAt])
+  @@map("booking_funnel_events")
+}
+
+// Billing & Subscription Models
+model Subscription {
+  id                   String    @id @default(cuid())
+  userId               String    @unique
+  stripeCustomerId     String    @unique
+  stripeSubscriptionId String?   @unique
+  stripePriceId        String?
+  plan                 String    @default("free") // free, pro, team
+  status               String    @default("active") // active, past_due, canceled, trialing
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean   @default(false)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+// Page Customization Models
+model PageCustomization {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Branding
+  logoUrl         String?
+  brandColor      String   @default("#06b6d4") // cyan-500
+  accentColor     String   @default("#f59e0b") // amber-500
+
+  // Content
+  headline        String?
+  subheadline     String?
+
+  // Styling
+  backgroundStyle String   @default("aurora") // aurora, solid, gradient, minimal
+  showPoweredBy   Boolean  @default(true)     // free shows "Powered by GrabbaTime", paid can hide
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("page_customizations")
+}
+
+// Team Models
+model Team {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members TeamMember[]
+
+  @@map("teams")
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  teamId    String
+  userId    String
+  role      String   @default("member") // owner, admin, member
+  createdAt DateTime @default(now())
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, userId])
+  @@map("team_members")
+}
+
+// Workflow & Automation Models
+model Workflow {
+  id            String   @id @default(cuid())
+  userId        String
+  name          String
+  isActive      Boolean  @default(true)
+  trigger       String   // booking.created, booking.cancelled, booking.rescheduled
+  triggerConfig Json?    // optional config like { minutesBefore: 60 }
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user    User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  actions WorkflowAction[]
+
+  @@index([userId, isActive])
+  @@map("workflows")
+}
+
+model WorkflowAction {
+  id         String   @id @default(cuid())
+  workflowId String
+  type       String   // send_email, send_sms, call_webhook
+  config     Json     // { to, subject, body } for email, { url } for webhook, etc.
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  workflow Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  @@index([workflowId])
+  @@map("workflow_actions")
+}
+
+// CRM Integration Models
+model CrmIntegration {
+  id           String    @id @default(cuid())
+  userId       String
+  provider     String    // hubspot, salesforce
+  accessToken  String    @db.Text
+  refreshToken String?   @db.Text
+  expiresAt    DateTime?
+  config       Json?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider])
+  @@map("crm_integrations")
+}
+
+// Custom Domain Models
+model CustomDomain {
+  id         String    @id @default(cuid())
+  userId     String
+  domain     String    @unique
+  status     String    @default("pending") // pending, active, failed
+  verifiedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("custom_domains")
+}

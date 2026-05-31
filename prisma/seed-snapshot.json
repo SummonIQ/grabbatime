@@ -1,0 +1,141 @@
+{
+  "users": [
+    {
+      "id": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "email": "bright-and-early@outlook.com",
+      "name": "Steven Bennett",
+      "emailVerified": false,
+      "image": null,
+      "password": null,
+      "createdAt": "2025-12-24T14:27:41.508Z",
+      "updatedAt": "2025-12-24T14:27:41.508Z",
+      "notifyBookings": true,
+      "notifyReminders": true,
+      "notifyCancellations": true
+    }
+  ],
+  "accounts": [
+    {
+      "id": "XiEXJSXYS1Nn8FS0sXz5fmHUx3E4ATxy",
+      "userId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "accountId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "providerId": "credential",
+      "accessToken": null,
+      "accessTokenExpiresAt": null,
+      "refreshToken": null,
+      "refreshTokenExpiresAt": null,
+      "idToken": null,
+      "scope": null,
+      "password": "669ceea53ce2771c02aef7bb2e768d92:1b07ae7eaf0cfe246d7cfb5a0e583d593dc5eb470fd6b7b352af76ea066bbee25e2de9dcc51dcd76f75594636c57f97c7dadcf7b2a483a395be8c120aff7f437",
+      "createdAt": "2025-12-24T14:27:41.512Z",
+      "updatedAt": "2025-12-24T14:27:41.512Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "ONAQCkIXGOloYV3W8BI2wV75FNjvZPm5",
+      "token": "U3Eflm3sT3ckoBvkDFTp2vVVv50rJPAL",
+      "userId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "expiresAt": "2025-12-31T14:27:41.515Z",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+      "createdAt": "2025-12-24T14:27:41.515Z",
+      "updatedAt": "2025-12-24T14:27:41.515Z"
+    },
+    {
+      "id": "5nzR4dpYH6zVaDwXiXbEGkGIrWROibkE",
+      "token": "irTwI5lsKfJBn0q6bcfNYvVq8ITesRf6",
+      "userId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "expiresAt": "2025-12-31T14:27:52.497Z",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+      "createdAt": "2025-12-24T14:27:52.497Z",
+      "updatedAt": "2025-12-24T14:27:52.497Z"
+    },
+    {
+      "id": "MjnY47Zphyz5DF0tqL7vdLVwk9Tf9Ke8",
+      "token": "yQqCEUEpVEBYjrjQW8pvQi1k5BkHOcf3",
+      "userId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "expiresAt": "2025-12-31T14:30:36.940Z",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+      "createdAt": "2025-12-24T14:30:36.940Z",
+      "updatedAt": "2025-12-24T14:30:36.940Z"
+    },
+    {
+      "id": "HCpGt8HTy1HPOKHdLgY4AsyYhVGxMoT8",
+      "token": "DJ4AZGnJfETMKITfmUODwE990JA0rtXW",
+      "userId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "expiresAt": "2025-12-31T14:30:41.545Z",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+      "createdAt": "2025-12-24T14:30:41.545Z",
+      "updatedAt": "2025-12-24T14:30:41.545Z"
+    },
+    {
+      "id": "teSLNppJQCsW0igjlPsmKb7xnJVSOUUV",
+      "token": "stL4trvfYsoilT2y8P6MBIEpzxG5kc22",
+      "userId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "expiresAt": "2025-12-31T14:30:44.350Z",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+      "createdAt": "2025-12-24T14:30:44.350Z",
+      "updatedAt": "2025-12-24T14:30:44.350Z"
+    },
+    {
+      "id": "fOVOVMhfqu65pSkFN2X9V3o0N9m83KqL",
+      "token": "ljfrggNIwii3vYR046QhD9mRIuIRKnNK",
+      "userId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "expiresAt": "2025-12-31T14:32:04.528Z",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+      "createdAt": "2025-12-24T14:32:04.529Z",
+      "updatedAt": "2025-12-24T14:32:04.529Z"
+    },
+    {
+      "id": "MLxYqciZaIgeq08l9isy7vPujOyynANF",
+      "token": "dIdZb1Q3Dae9zjfODMX2SvAE4Bpka6JR",
+      "userId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "expiresAt": "2025-12-31T14:39:29.793Z",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+      "createdAt": "2025-12-24T14:39:29.793Z",
+      "updatedAt": "2025-12-24T14:39:29.793Z"
+    }
+  ],
+  "verifications": [],
+  "meetingTypes": [
+    {
+      "id": "cmjp1peta00018oihng9f13p9",
+      "userId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "name": "30-Minute Consultation",
+      "description": "",
+      "duration": 30,
+      "slug": "30-minute-consultation",
+      "color": "#3b82f6",
+      "isActive": true,
+      "bufferBefore": 0,
+      "bufferAfter": 0,
+      "createdAt": "2025-12-28T01:23:14.110Z",
+      "updatedAt": "2025-12-28T01:23:14.110Z"
+    },
+    {
+      "id": "cmjp1pv7y00038oihnw09gd5p",
+      "userId": "vHdAHuoBbIXuzaKDZOBJ3jS2b4ZTUlsr",
+      "name": "1-Hour Meeting",
+      "description": "",
+      "duration": 30,
+      "slug": "1-hour-meeting",
+      "color": "#8b5cf6",
+      "isActive": true,
+      "bufferBefore": 0,
+      "bufferAfter": 0,
+      "createdAt": "2025-12-28T01:23:35.375Z",
+      "updatedAt": "2025-12-28T01:23:35.375Z"
+    }
+  ],
+  "availabilities": [],
+  "availabilityRules": [],
+  "availabilityExceptions": [],
+  "calendarConnections": []
+}
