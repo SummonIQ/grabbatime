@@ -1,3 +1,20 @@
+<!-- SUMMONIQ-OSS-HEADER:START -->
+<div align="center">
+
+  <img src="public/logo.svg" alt="Grabbatime logo" width="112">
+
+  <h1>Grabbatime</h1>
+  <p>Modern scheduling platform. The free alternative to Calendly with Pro features available.</p>
+
+  <p>
+    <a href="https://github.com/SummonIQ/grabbatime"><img alt="Repository" src="https://img.shields.io/badge/github-SummonIQ%2Fgrabbatime-24292f?logo=github"></a>
+    <a href="https://unlicense.org/"><img alt="License: Unlicense" src="https://img.shields.io/badge/license-Unlicense-blue.svg"></a>
+  </p>
+
+</div>
+
+---
+<!-- SUMMONIQ-OSS-HEADER:END -->
 # GrabbaTime
 
 Modern scheduling platform. The free alternative to Calendly with Pro features available.
